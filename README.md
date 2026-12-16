@@ -1,12 +1,13 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kerns Cards</title>
-<meta name="claude:search" content="Website for Kerns Cards, a small local Pokémon card seller in the Oak Grove area. Browse mystery packs (guaranteed hit, guaranteed full art, non-guaranteed) with a price calculator, see graded and ungraded singles, ask about trades, and send a reservation or contact message. Dark theme with orange accents. Similar to a card shop or trading card storefront.">
-<meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=DM+Sans:wght@400;500;700&family=DM+Mono:wght@500&display=swap">
 <style>
-/* Layout concept: a card-table price sign up top, then one calm column of sections on near-black, with orange used only for prices, buttons and the one thing to click. */
 :root {
   --bg: #0e0e10;
   --surface: #17171a;
@@ -25,6 +26,7 @@
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body {
+  margin: 0;
   background: var(--bg);
   color: var(--fg);
   font-family: var(--font-body);
@@ -42,7 +44,6 @@ h3 { font-size: 1.6rem; text-transform: uppercase; }
 p { margin: 0; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
 
-/* header */
 header.top { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; padding-block: 20px; }
 .brand { font-family: var(--font-display); font-weight: 800; font-size: 1.8rem; text-transform: uppercase; letter-spacing: 0.02em; color: var(--fg); text-decoration: none; }
 .brand span { color: var(--accent); }
@@ -50,7 +51,6 @@ nav { display: flex; flex-wrap: wrap; gap: 4px 20px; }
 nav a { color: var(--muted); text-decoration: none; font-weight: 500; font-size: 0.95rem; padding: 4px 0; }
 nav a:hover { color: var(--fg); }
 
-/* hero */
 .hero { display: grid; grid-template-columns: 1.15fr 1fr; gap: 40px; align-items: center; padding-block: 36px 64px; }
 .eyebrow { font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
 .hero h1 { font-size: clamp(3rem, 9vw, 5.6rem); text-transform: uppercase; margin-top: 14px; }
@@ -62,7 +62,6 @@ nav a:hover { color: var(--fg); }
 .btn.ghost { background: transparent; color: var(--fg); border-color: var(--line); }
 .btn.ghost:hover { border-color: var(--accent); }
 
-/* price sign */
 .sign { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 22px 22px 18px; }
 .sign-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; border-bottom: 2px dashed var(--line); padding-bottom: 12px; margin-bottom: 6px; }
 .sign-head strong { font-family: var(--font-display); font-size: 1.5rem; text-transform: uppercase; letter-spacing: 0.04em; }
@@ -74,17 +73,15 @@ nav a:hover { color: var(--fg); }
 .sign dd { margin: 0; font-family: var(--font-mono); color: var(--accent); white-space: nowrap; }
 .sign small { display: block; color: var(--muted); font-size: 0.8rem; margin-top: 8px; }
 
-/* sections */
 section { padding-block: 56px; border-top: 1px solid var(--line); }
 .sec-head { display: grid; gap: 10px; margin-bottom: 30px; max-width: 62ch; }
 .sec-head p { color: var(--muted); }
 
-/* packs */
 .packs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .pack { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
 .pack.feature { border-color: var(--accent); }
 .tag { align-self: flex-start; font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
-.tag.hit { color: var(--good); border-color: color-mix(in srgb, var(--good) 45%, var(--line)); }
+.tag.hit { color: var(--good); border-color: #2f6b49; }
 .pack p { color: var(--muted); font-size: 0.95rem; }
 .ladder { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; margin-top: auto; }
 .ladder li { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-top: 1px solid var(--line); font-size: 0.95rem; }
@@ -92,7 +89,6 @@ section { padding-block: 56px; border-top: 1px solid var(--line); }
 .ladder li b { color: var(--accent); font-weight: 500; }
 .limit { font-size: 0.82rem; color: var(--muted); }
 
-/* calculator */
 .calc { margin-top: 28px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 22px; display: grid; grid-template-columns: 1.3fr 1fr; gap: 28px; }
 .calc h3 { margin-bottom: 14px; }
 .calc-rows { display: grid; gap: 12px; }
@@ -107,14 +103,12 @@ textarea { min-height: 120px; resize: vertical; }
 .summary .total { display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid var(--line); padding-top: 10px; }
 .summary .total span { font-family: var(--font-mono); font-size: 1.7rem; color: var(--accent); }
 
-/* singles */
 .singles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .slot { border: 1px dashed var(--line); border-radius: 14px; padding: 18px; display: grid; gap: 12px; background: var(--surface); min-width: 0; }
 .photo { aspect-ratio: 5 / 7; max-width: 100%; border-radius: 8px; background: repeating-linear-gradient(135deg, var(--surface-2) 0 10px, var(--bg) 10px 20px); border: 1px solid var(--line); display: grid; place-items: center; color: var(--muted); font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; text-align: center; padding: 8px; }
 .slot strong { font-family: var(--font-display); font-size: 1.25rem; text-transform: uppercase; }
 .slot p { color: var(--muted); font-size: 0.9rem; }
 
-/* trades + faq */
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
 .steps { margin: 18px 0 0; padding: 0; list-style: none; display: grid; gap: 14px; counter-reset: s; }
 .steps li { counter-increment: s; display: grid; grid-template-columns: 34px 1fr; gap: 12px; color: var(--muted); }
@@ -128,7 +122,6 @@ summary::after { content: "+"; font-family: var(--font-mono); color: var(--accen
 details[open] summary::after { content: "–"; }
 details p { color: var(--muted); margin-top: 10px; font-size: 0.95rem; }
 
-/* contact */
 form.contact { display: grid; gap: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 22px; }
 .field { display: grid; gap: 6px; }
 .field > label { font-size: 0.85rem; color: var(--muted); font-weight: 500; }
@@ -156,7 +149,8 @@ footer strong { color: var(--fg); font-family: var(--font-display); font-size: 1
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
-
+</head>
+<body>
 <div class="wrap">
   <header class="top">
     <a class="brand" href="#top">Kerns <span>Cards</span></a>
@@ -376,7 +370,6 @@ footer strong { color: var(--fg); font-family: var(--font-display); font-size: 1
   }
   var $ = function (id) { return document.getElementById(id); };
 
-  // fill quantity selects
   Object.keys(packs).forEach(function (k) {
     var sel = $("qty-" + k);
     for (var i = 0; i <= packs[k].max; i++) {
@@ -420,7 +413,7 @@ footer strong { color: var(--fg); font-family: var(--font-display); font-size: 1
     $("status").textContent = t;
     setTimeout(function () { if ($("status").textContent === t) $("status").textContent = ""; }, 3500);
   }
-  function copy(text, ok, source) {
+  function copy(text, ok) {
     function fallback() {
       var ta = document.createElement("textarea");
       ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
@@ -438,11 +431,9 @@ footer strong { color: var(--fg); font-family: var(--font-display); font-size: 1
   $("copyaddr").addEventListener("click", function () { copy(EMAIL, "Address copied."); });
   $("form").addEventListener("submit", function (e) { e.preventDefault(); });
 
-  function setTopic(t) {
-    $("topic").value = t; updateMailto();
-  }
+  function setTopic(t) { $("topic").value = t; updateMailto(); }
   $("reserve").addEventListener("click", function () {
-    if (!orderText) { say(""); $("lines").innerHTML = "<li>Pick at least one pack first.</li>"; return; }
+    if (!orderText) { $("lines").innerHTML = "<li>Pick at least one pack first.</li>"; return; }
     setTopic("Reserve packs");
     $("msg").value = orderText + "\n\nWhen can I pick these up?";
     updateMailto();
@@ -454,5 +445,5 @@ footer strong { color: var(--fg); font-family: var(--font-display); font-size: 1
   });
 })();
 </script>
-
-</body></html>
+</body>
+</html>
